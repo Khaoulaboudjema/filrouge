@@ -35,7 +35,7 @@ let sloganModified = slogan.replace("goodies", "trésors");
 let examplePriceHT = 20;
 const TVA = 0.2;
 
-let examplePriceTTC = examplePriceHT + examplePriceHT * VAT;
+let examplePriceTTC = examplePriceHT + examplePriceHT * TVA;
 
 console.log("Prix HT exemple :", examplePriceHT);
 console.log("Prix TTC exemple :", examplePriceTTC);
@@ -88,11 +88,25 @@ console.log("Exercice 3 chargé ✅");
 function calculatriceTTC(priceHT){
   let TTC= priceHT + (priceHT*TVA);
   return TTC;
-}
-console.log(calculatriceTTC(10));
+};
+
+
+console.log(calculatriceTTC(10.9));
 
 function formatprice(price){
   let rounded= price.toFixed(2);
   return rounded; 
 }
+// appliquer ta fonction pour calculer la tva sur ta fonction pour formater le prix
+
+console.log(formatprice(calculatriceTTC(12.9)));
+
+function calculer (prixHT, VAT) {
+  let coutttc= prixHT+ (prixHT *VAT);
+
+  return coutttc.toFixed(2).replace( ", ","",)+ " €";
+}
+
+console.log(calculer(12.99, TVA));
+console.log(calculer(17.99, TVA));
 
